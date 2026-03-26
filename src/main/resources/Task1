@@ -1,0 +1,39 @@
+-- Задача:
+-- Сформируйте отчёт, который выведет для каждой персоны (Person) её имя, фамилию, город и штат.
+-- Если адреса нет, поля City и State должны быть пустыми.
+
+CREATE TABLE Person
+(
+    PersonId  INT,
+    FirstName VARCHAR(255),
+    LastName  VARCHAR(255)
+);
+CREATE TABLE Address
+(
+    AddressId INT,
+    PersonId  INT,
+    City      VARCHAR(255),
+    State     VARCHAR(255)
+);
+
+TRUNCATE TABLE Person;
+INSERT INTO Person (PersonId, LastName, FirstName)
+VALUES (1, 'Wang', 'Allen'),
+       (2, 'Vovkin', 'Vova'),
+       (3, 'Genkin', 'Gena'),
+       (4, 'Lenkina', 'Lena'),
+       (5, 'Jorkin', 'Jora'),
+       (6, 'Vaskin', 'Vasya');
+
+
+TRUNCATE TABLE Address;
+INSERT INTO Address (AddressId, PersonId, City, State)
+VALUES (1, 1, 'New York City', 'New York'),
+       (2, 2, 'SPB', 'Len obl'),
+       (3, 3, 'Orsk', 'Oren obl');
+
+-- решение
+
+SELECT FirstName, LastName, City, State
+FROM Person
+LEFT JOIN Address on Person.PersonId = Address.PersonId;

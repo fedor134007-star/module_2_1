@@ -1,0 +1,27 @@
+-- Задача:
+-- Напишите SQL-запрос, который вернёт все повторяющиеся email (по крайней мере встречающиеся дважды):
+DROP TABLE Person;
+
+Create table If Not Exists Person
+(
+    Id    int,
+    Email varchar(255)
+);
+
+Truncate table Person;
+
+insert into Person (Id, Email)
+values ('1', 'a@b.com'),
+       ('1', 'a@b.com'),
+       ('2', 'c@d.com'),
+       ('2', 'c@d.com'),
+       ('2', 'c@d.com'),
+       ('2', 'c@d.c2om'),
+       ('3', 'a@b.com');
+
+-- решение
+
+SELECT p.Email
+FROM Person p
+GROUP BY p.Email
+HAVING count(p.Email) > 1;

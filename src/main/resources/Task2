@@ -1,0 +1,21 @@
+-- Задача:
+-- Напишите запрос, который возвращает вторую по величине зарплату (если такой нет — вернуть `null`):
+
+Create table If Not Exists Employee
+(
+    Id     int,
+    Salary int
+);
+Truncate table Employee;
+insert into Employee (Id, Salary)
+values ('1', '500'),
+       ('2', '500'),
+       ('3', '500'),
+       ('4', '500');
+
+-- решение
+
+SELECT (SELECT DISTINCT Salary
+        FROM Employee
+        ORDER BY Salary DESC
+        OFFSET 1 LIMIT 1);
